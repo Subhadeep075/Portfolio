@@ -1,0 +1,320 @@
+<div style="
+                    padding: 0px 25px;
+                    background: white;
+                    border-top-left-radius: 15px;
+                    border-top-right-radius: 15px;
+                  "
+                >
+                  <div>
+                    <div class="title-padding flex-col">
+                      <label for="" class="content-font-stle">About Me</label>
+                      <span class="title_separate"></span>
+                    </div>
+                    <div>
+                      <div
+                        class="flex-col sub-content-body-font"
+                        style="gap: 15px; padding-bottom: 22px"
+                      >
+                        <span>
+                          I'm a Developer and Designer from Bardhaman, West
+                          Bengal, working in web design and development. I enjoy
+                          turning complex problems into simple, beautiful and
+                          intuitive designs.
+                        </span>
+                        <span>
+                          My job is to build your products so that it is
+                          functional and user-friendly but at the same time
+                          attractive. Moreover, I add personal touch to your
+                          product and make sure that is eye-catching and easy to
+                          use. My aim is to bring across your message and
+                          identity in the most creative way. I created web
+                          design for my previous company.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="padding: 0px 25px">
+                  <div class="title-padding">
+                    <label for="" class="content-font-stle"
+                      >What I'm Doing</label
+                    >
+                  </div>
+                  <div class="grid-container-box">
+                    <div class="grid-content-box service-card" [class.service-card--expanded]="isServiceExpanded(0)">
+                      <div class="service-icon-wrap">
+                        <img class="service-icon" src="/assets/web-dev.svg" alt="" width="35px" />
+                      </div>
+                      <div class="flex-col-start service-copy">
+                        <label class="sub-content-title">Web Design</label>
+                        <div class="flex-col sub-content-body-font service-desc">
+                          <div class="service-desc-wrap">
+                            <p
+                              #serviceDescription
+                              class="service-desc-text"
+                              [class.service-desc-text--expanded]="isServiceExpanded(0)"
+                              [class.service-desc-text--has-toggle]="shouldShowServiceReadMore(0) && !isServiceExpanded(0)">
+                              The most modern and high-quality design made at a professional level.
+                            </p>
+                            <button
+                              *ngIf="shouldShowServiceReadMore(0)"
+                              type="button"
+                              class="service-toggle-btn"
+                              [class.service-toggle-btn--expanded]="isServiceExpanded(0)"
+                              (click)="toggleServiceCard(0)">
+                              {{ isServiceExpanded(0) ? 'Show less' : 'Read more' }}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid-content-box service-card" [class.service-card--expanded]="isServiceExpanded(1)">
+                      <div class="service-icon-wrap">
+                        <img
+                          class="service-icon"
+                          src="/assets/web-design.svg"
+                          alt=""
+                          width="35px"
+                        />
+                      </div>
+                      <div class="flex-col-start service-copy">
+                        <label class="sub-content-title">Web Development</label>
+                        <div class="flex-col sub-content-body-font service-desc">
+                          <div class="service-desc-wrap">
+                            <p
+                              #serviceDescription
+                              class="service-desc-text"
+                              [class.service-desc-text--expanded]="isServiceExpanded(1)"
+                              [class.service-desc-text--has-toggle]="shouldShowServiceReadMore(1) && !isServiceExpanded(1)">
+                              High-quality development of sites at the professional level.
+                            </p>
+                            <button
+                              *ngIf="shouldShowServiceReadMore(1)"
+                              type="button"
+                              class="service-toggle-btn"
+                              [class.service-toggle-btn--expanded]="isServiceExpanded(1)"
+                              (click)="toggleServiceCard(1)">
+                              {{ isServiceExpanded(1) ? 'Show less' : 'Read more' }}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid-content-box service-card" [class.service-card--expanded]="isServiceExpanded(2)">
+                      <div class="service-icon-wrap">
+                        <img class="service-icon service-icon--wide" src="/assets/icons-adaptive.svg" alt="" width="40px" />
+                      </div>
+                      <div class="flex-col service-copy">
+                        <label class="sub-content-title">Responsiveness</label>
+                        <div class="flex-col-start sub-content-body-font service-desc">
+                          <div class="service-desc-wrap">
+                            <p
+                              #serviceDescription
+                              class="service-desc-text"
+                              [class.service-desc-text--expanded]="isServiceExpanded(2)"
+                              [class.service-desc-text--has-toggle]="shouldShowServiceReadMore(2) && !isServiceExpanded(2)">
+                              Skilled in designing user-friendly experiences that work well on all devices. Skilled in creating responsive designs. Skillful handling of mobile-first layouts and consistent UI behavior across breakpoints.
+                            </p>
+                            <button
+                              *ngIf="shouldShowServiceReadMore(2)"
+                              type="button"
+                              class="service-toggle-btn"
+                              [class.service-toggle-btn--expanded]="isServiceExpanded(2)"
+                              (click)="toggleServiceCard(2)">
+                              {{ isServiceExpanded(2) ? 'Show less' : 'Read more' }}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid-content-box service-card" [class.service-card--expanded]="isServiceExpanded(3)">
+                      <div class="service-icon-wrap">
+                        <img class="service-icon" src="/assets/icon-experience.svg" alt="" width="35px" />
+                      </div>
+                      <div class="flex-col-start service-copy">
+                        <label class="sub-content-title">Problem Solving</label>
+                        <div class="flex-col sub-content-body-font service-desc">
+                          <div class="service-desc-wrap">
+                            <p
+                              #serviceDescription
+                              class="service-desc-text"
+                              [class.service-desc-text--expanded]="isServiceExpanded(3)"
+                              [class.service-desc-text--has-toggle]="shouldShowServiceReadMore(3) && !isServiceExpanded(3)">
+                              I enjoy breaking complex requirements into simple implementation steps and delivering clean, maintainable frontend solutions with clear user-focused outcomes.
+                            </p>
+                            <button
+                              *ngIf="shouldShowServiceReadMore(3)"
+                              type="button"
+                              class="service-toggle-btn"
+                              [class.service-toggle-btn--expanded]="isServiceExpanded(3)"
+                              (click)="toggleServiceCard(3)">
+                              {{ isServiceExpanded(3) ? 'Show less' : 'Read more' }}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="padding: 0px 25px; background: white; border-bottom-left-radius: 15px;
+                border-bottom-right-radius: 15px;">
+
+                  <div class="title-padding" style="padding-bottom: 5px;">
+                    <label for="" class="content-font-stle">Testimonials</label>
+                  </div>
+
+                  <div class="testimonial-slider-wrap">
+                    <div class="swiper-container js-carousel-review">
+                      <div class="swiper-wrapper">
+                        <div class="swiper-slide review-item testimonial_container" *ngFor="let testimonial of testimonials; let idx = index">
+                          <svg class="avatar avatar--80" viewBox="0 0 84 88">
+                            <defs>
+                              <clipPath [attr.id]="'avatar-hexagon-' + idx">
+                                <polygon points="42 1.5 82.5 21.5 82.5 63.5 42 83.5 1.5 63.5 1.5 21.5" />
+                              </clipPath>
+                            </defs>
+                            <g class="avatar__hexagon">
+                              <image
+                                xlink:href="/assets/avatar-4.jpg"
+                                height="100%"
+                                width="100%"
+                                [attr.clip-path]="'url(#avatar-hexagon-' + idx + ')'">
+                              </image>
+                            </g>
+                          </svg>
+
+                          <h4 class="title title--h5">{{ testimonial.name }}</h4>
+                          <div class="review-caption-wrap">
+                            <p
+                              #reviewCaption
+                              class="review-item__caption"
+                              [class.review-item__caption--expanded]="isExpanded(idx)"
+                              [class.review-item__caption--has-toggle]="shouldShowReadMore(idx) && !isExpanded(idx)">
+                              {{ testimonial.message }}
+                            </p>
+                            <button
+                              *ngIf="shouldShowReadMore(idx)"
+                              type="button"
+                              class="review-toggle-btn"
+                              [class.review-toggle-btn--expanded]="isExpanded(idx)"
+                              (click)="toggleReview(idx)">
+                              {{ isExpanded(idx) ? 'Show less' : 'Read more' }}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="swiper-pagination"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- <div class="flex-box" style="width: 888px; margin-top: 25px">
+                    <div
+                      id="testimonial-box1"
+                      class="testimonial-box"
+                      style="
+                        display: block;
+                        background: #f5f6f8;
+                        height: 60px;
+                        width: 350px;
+                        margin: 25px;
+                        padding: 0px 25px 25px;
+                        border-radius: 15px;
+                      "
+                    >
+                      <div style="position: relative; bottom: 29px; left: 7px">
+
+                        <div class="hexagon-container">
+                          <div class="hexagon-image flex-row-v-h-center">
+                            <span
+                              style="
+                                width: 100%;
+                                height: 100%;
+                                border: 30px solid;
+                              "
+                            >
+                            </span>
+                          </div>
+                        </div>
+
+                        <div class="sub-content-body-font">
+                          Lorem ipsum dolor sit amet consectetur adipisicing
+                          elit. Aperiam, doloremque.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      id="testimonial-box2"
+                      class="testimonial-box"
+                      style="
+                        display: block;
+                        background: #f5f6f8;
+                        height: 60px;
+                        width: 350px;
+                        margin: 25px;
+                        padding: 0px 25px 25px;
+                        border-radius: 15px;
+                      "
+                    >
+                      <div style="position: relative; bottom: 29px; left: 7px">
+                        <div class="hexagon-container">
+                          <div class="hexagon-image flex-row-v-h-center">
+                            <span
+                              style="
+                                width: 100%;
+                                height: 100%;
+                                border: 30px solid yellow;
+                              "
+                            >
+                            </span>
+                          </div>
+                        </div>
+
+                        <div class="sub-content-body-font">
+                          Lorem ipsum dolor sit amet consectetur adipisicing
+                          elit. Aperiam, doloremque.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      id="testimonial-box3"
+                      class="testimonial-box"
+                      style="
+                        display: block;
+                        background: #f5f6f8;
+                        height: 60px;
+                        width: 350px;
+                        margin: 25px;
+                        padding: 0px 25px 25px;
+                        border-radius: 15px;
+                      "
+                    >
+                      <div style="position: relative; bottom: 29px; left: 7px">
+                        <div class="hexagon-container">
+                          <div class="hexagon-image flex-row-v-h-center">
+                            <span
+                              style="
+                                width: 100%;
+                                height: 100%;
+                                border: 30px solid green;
+                              "
+                            >
+                            </span>
+                          </div>
+                        </div>
+
+                        <div class="sub-content-body-font">
+                          Lorem ipsum dolor sit amet consectetur adipisicing
+                          elit. Aperiam, doloremque.
+                        </div>
+                      </div>
+                    </div>
+                  </div> -->
+                </div>

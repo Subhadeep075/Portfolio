@@ -1,0 +1,138 @@
+#sticky-profile {
+    position: sticky;
+    top: 0.9rem;
+    z-index: 100;
+    background-color: #fff;
+    border-radius: 15px;
+    padding-top: 1rem;
+    transition: top 0.28s ease, padding-top 0.28s ease, transform 0.28s ease, opacity 0.28s ease, left 0.28s ease;
+    will-change: top, transform, opacity, left;
+    width: min(var(--sidebar-width, 16.25rem), 100%);
+}
+
+.profileImg {
+  border: 2px solid #9797ef;
+  background: white;
+  border-radius: 20px;
+  width: 100px;
+  display: block;
+  margin: 0 auto -46px;
+  transform: translateY(-46px);
+  transition: transform 0.4s ease, margin-bottom 0.4s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+#sticky-profile.scrolled-down {
+  top: var(--profile-lock-top, 1.75rem);
+  padding-top: 1.5rem;
+}
+
+#sticky-profile.fixed-mode {
+  position: fixed;
+  top: var(--profile-lock-top, 1.75rem);
+  z-index: 180;
+}
+
+#sticky-profile.scrolled-down .profileImg {
+  transform: translateY(0);
+  margin-bottom: 0;
+}
+
+#sticky-profile-sec {
+    z-index: 100;
+    background-color: white;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    
+}
+
+.profile-style {
+  position: relative;
+  background: white;
+  height: fit-content;
+}
+
+.developer-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #EBEFF1;
+    /* #f4f8f9 */
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    gap: 5px;
+}
+
+.padding7-10 {
+    padding: 0px 8px;
+}
+
+.padding08 {
+    padding: 8px;
+}
+
+.padding-left10 {
+    padding-left: 10px;
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.download-cv-btn {
+    margin: 15px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: #118385;
+    /* #314CFD; */
+    border: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+}
+
+.contacts-block .font-icon {
+    font-size: 1.125rem;
+    margin-right: 0.875rem;
+}
+
+.font-icon {
+    font-family: 'icomoon' !important;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    display: inline-block;
+    vertical-align: middle;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.icon-calendar:before {
+    content: "\e901";
+}
+
+@media (max-width: 1024px) {
+    #sticky-profile {
+        position: relative;
+        top: auto;
+        width: min(100%, 23rem);
+        margin: 0 auto;
+    }
+
+    #sticky-profile.scrolled-down {
+        top: auto;
+    }
+
+    #sticky-profile.fixed-mode {
+        position: relative;
+        left: auto !important;
+        width: min(100%, 23rem) !important;
+    }
+}

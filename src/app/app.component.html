@@ -1,0 +1,27 @@
+<div mainBody class="bg-triangles">
+  <div class="page-shell">
+    <div class="page-content" [class.profile-locked]="isProfileFixed" #pageContent>
+      <app-profile (fixedModeChange)="onProfileFixedModeChange($event)"></app-profile>
+
+      <div
+        class="detail-exp"
+        [style.left.px]="isProfileFixed ? fixedDetailLeftPx : null"
+        [style.width.px]="isProfileFixed ? fixedDetailWidthPx : null">
+        <div class="top-nav-wrap">
+          <app-navigation></app-navigation>
+        </div>
+
+        <div>
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-navigation
+    variant="floating"
+    class="floating-nav-host"
+    [class.visible]="showFloatingNav"
+    [attr.aria-hidden]="!showFloatingNav">
+  </app-navigation>
+</div>

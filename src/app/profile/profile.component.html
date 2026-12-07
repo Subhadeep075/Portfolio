@@ -1,0 +1,126 @@
+<div
+  id="sticky-profile"
+  class="profile-style content-box-shadow-border-rad"
+  [class.scrolled-down]="isScrolledDown"
+  [class.fixed-mode]="isFixedMode"
+  [style.left.px]="isFixedMode ? fixedLeftPx : null"
+  #containerElement>
+              <div id="sticky-profile-sec">
+                <div style="text-align: center">
+                  <img class="profileImg"
+                    src="/assets/userProfileAvatar.png"
+                    alt=""
+                    width="100px"
+                    style="
+                      border: 2px solid #79b0b1;
+                      background: white;
+                      border-radius: 20px;
+                    "
+                  />
+                </div>
+                <div style="padding-top: 16px;">
+                <div class="flex-col" 
+                style="gap: 16px;">   
+                  <div class="flex-col-cen" style="gap: 16px">
+                    <div class="content-font-stle">Subhadeep Pal</div>
+                    <div class="developer-tag">
+                      <label for="" style="font-weight: 600">UI/UX</label>
+                      <label for="" style="font-weight: 600">MEAN STACK</label>
+                      <label for="" style="font-weight: 600"
+                        >End-user Designer</label
+                      >
+                      <label for="" style="font-weight: 600"
+                        >Frontend Developer</label
+                      >
+                    </div>
+                  </div>
+
+                  <div>
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      <div class="padding7-10">
+                        <a href="https://twitter.com/home" target="_blank">
+                          <img
+                            src="/assets/facebook-icon.png"
+                            alt=""
+                            width="20px"
+                          />
+                        </a>
+                      </div>
+                      <div class="padding7-10">
+                        <a href="https://twitter.com/home" target="_blank">
+                          <img
+                            src="/assets/twitter-icon.png"
+                            alt=""
+                            width="20px"
+                          />
+                        </a>
+                      </div>
+                      <div class="padding7-10">
+                        <a href="https://twitter.com/home" target="_blank">
+                          <img
+                            src="/assets/linkedin-icon.svg"
+                            alt=""
+                            width="23px"
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="background: #f4f8f9; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;">
+                    <div class="flex-col" style="padding: 10px">
+                      <div class="flex-row-cen padding08">
+                        <img
+                          src="/assets/date-of-birth.png"
+                          alt=""
+                          width="20px"
+                        />
+                        <span class="padding-left10">February 28, 1999</span>
+                        <!-- <i class="font-icon icon-calendar">March 12, 1995
+                        </i> -->
+                      </div>
+                      <div class="flex-row-cen padding08">
+                        <img src="/assets/location.png" alt="" width="20px" />
+                        <span class="padding-left10">Bangalore</span>
+                      </div>
+                      <div class="flex-row-cen padding08">
+                        <img src="/assets/mail.png" alt="" width="20px" />
+                        <span
+                          class="padding-left10 ellipsis"
+                          title="subhadeep.pal1999@gmail.com"
+                          >subhadeep.pal1999gmail.com</span
+                        >
+                      </div>
+                      <div class="flex-row-cen padding08">
+                        <img
+                          src="/assets/mobile-phone.png"
+                          alt=""
+                          width="20px"
+                        />
+                        <span class="padding-left10">6295622352</span>
+                      </div>
+                    </div>
+
+                    <div class="flex-row-cc">
+                      <a href="/assets/resume - SUBHADEEP PAL.pdf" download="resume - SUBHADEEP PAL.pdf" class="download-cv-btn">
+                        <span class="flex-row-cen">
+                          <img
+                            src="/assets/download-minimalistic-svgrepo-com.svg"
+                            alt=""
+                            width="18px"
+                            style="margin-right: 10px"
+                          />
+                          Download CV
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+</div>
