@@ -1,0 +1,147 @@
+diff --git a/src/app/app.component.css b/src/app/app.component.css
+index 7935cce..c2bfef0 100644
+--- a/src/app/app.component.css
++++ b/src/app/app.component.css
+@@ -47,7 +47,7 @@ app-profile {
+     flex: 0 0 min(var(--sidebar-width), 100%);
+     margin-top: 2.12rem;
+     position: sticky;
+-    top: var(--profile-lock-top, 1.75rem);
++    top: var(--profile-lock-top, 2.5rem);
+     z-index: 90;
+ }
+ 
+@@ -57,7 +57,7 @@ app-profile {
+ }
+ 
+ .page-content {
+-    --profile-lock-top: 1.75rem;
++    --profile-lock-top: 2.5rem;
+     --sidebar-width: clamp(15.75rem, 18vw, 16.25rem);
+     display: flex;
+     align-items: flex-start;
+@@ -66,12 +66,20 @@ app-profile {
+ }
+ 
+ .top-nav-wrap {
+-    position: relative;
+-    z-index: 50;
++    position: sticky;
++    /* nav bar sits just above the line where the sidebar sticks */
++    top: calc(var(--profile-lock-top) - 2.12rem);
++    z-index: 100;
+     margin-top: 0;
+ }
+ 
++.content-clip {
++    /* content slides under the line instead of running past the top of the screen */
++    clip-path: inset(var(--clip-top, 0px) -100vmax -100vmax -100vmax);
++}
++
+ .floating-nav-host {
++    display: none;
+     position: fixed;
+     right: 1rem;
+     top: 25%;
+@@ -103,10 +111,17 @@ app-profile {
+         margin-top: 0;
+     }
+ 
+-    .floating-nav-host {
++    .top-nav-wrap {
+         display: none;
+     }
+ 
++    .floating-nav-host {
++        display: block;
++        opacity: 1;
++        pointer-events: auto;
++        transform: translate(0, -25%);
++    }
++
+     app-profile {
+         width: 100%;
+         flex: 1 1 auto;
+diff --git a/src/app/app.component.html b/src/app/app.component.html
+index 409ce8a..d7af496 100644
+--- a/src/app/app.component.html
++++ b/src/app/app.component.html
+@@ -4,11 +4,11 @@
+       <app-profile></app-profile>
+ 
+       <div class="detail-exp">
+-        <div class="top-nav-wrap">
++        <div class="top-nav-wrap" #navWrap>
+           <app-navigation></app-navigation>
+         </div>
+ 
+-        <div>
++        <div class="content-clip" #contentClip>
+           <router-outlet></router-outlet>
+         </div>
+       </div>
+diff --git a/src/app/app.component.ts b/src/app/app.component.ts
+index 34613d6..f46fad3 100644
+--- a/src/app/app.component.ts
++++ b/src/app/app.component.ts
+@@ -1,16 +1,52 @@
+-import { Component, HostListener } from '@angular/core';
+-
+-@Component({
+-  selector: 'app-root',
+-  templateUrl: './app.component.html',
+-  styleUrl: './app.component.css',
+-})
+-export class AppComponent {
++import { AfterViewInit, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
++
++@Component({
++  selector: 'app-root',
++  templateUrl: './app.component.html',
++  styleUrl: './app.component.css',
++})
++export class AppComponent implements AfterViewInit {
+   title = 'portfolio';
+   showFloatingNav = false;
+ 
++  @ViewChild('navWrap', { static: true }) navWrap!: ElementRef<HTMLElement>;
++  @ViewChild('contentClip', { static: true }) contentClip!: ElementRef<HTMLElement>;
++
++  private clipFrameId: number | null = null;
++
++  ngAfterViewInit(): void {
++    this.scheduleClipUpdate();
++  }
++
+   @HostListener('window:scroll')
+   onWindowScroll(): void {
+     this.showFloatingNav = window.scrollY > 40;
++    this.scheduleClipUpdate();
++  }
++
++  @HostListener('window:resize')
++  onWindowResize(): void {
++    this.scheduleClipUpdate();
++  }
++
++  /**
++   * The top nav stays fixed and the page content slides underneath it: whatever part of the content
++   * is above the bottom edge of the nav bar is clipped away (the browser scrollbar does the scrolling).
++   */
++  private scheduleClipUpdate(): void {
++    if (typeof window === 'undefined' || this.clipFrameId !== null) {
++      return;
++    }
++
++    this.clipFrameId = requestAnimationFrame(() => {
++      this.clipFrameId = null;
++      const nav = this.navWrap.nativeElement;
++      const content = this.contentClip.nativeElement;
++      // On small screens the top nav is hidden, so nothing is clipped.
++      const clip = nav.offsetHeight === 0
++        ? 0
++        : Math.max(0, nav.getBoundingClientRect().bottom - content.getBoundingClientRect().top);
++      content.style.setProperty('--clip-top', clip.toFixed(1) + 'px');
++    });
+   }
+ }

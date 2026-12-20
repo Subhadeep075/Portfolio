@@ -1,0 +1,462 @@
+diff --git a/src/app/app.module.ts b/src/app/app.module.ts
+index 4329a9f..db173bd 100644
+--- a/src/app/app.module.ts
++++ b/src/app/app.module.ts
+@@ -10,11 +10,15 @@ import { AboutComponent } from './about/about.component';
+ import { ContactComponent } from './contact/contact.component';
+ import { ProfileComponent } from './profile/profile.component';
+ import { NavigationComponent } from './navigation/navigation.component';
++import { PortfolioComponent } from './portfolio/portfolio.component';
++import { ProjectDetailComponent } from './portfolio/project-detail/project-detail.component';
+ 
+ const appRoutes: Routes = [
+   {path: '',       component: HomeComponent},
+   {path: 'resume', component: ResumeComponent},
+-  {path: 'about',  component: AboutComponent},
++  {path: 'portfolio', component: PortfolioComponent},
++  {path: 'portfolio/:slug', component: ProjectDetailComponent},
++  {path: 'about', redirectTo: 'portfolio', pathMatch: 'full'},
+   {path: 'contact',component: ContactComponent},
+ ];
+ 
+@@ -26,7 +30,9 @@ const appRoutes: Routes = [
+     AboutComponent,
+     ContactComponent,
+     ProfileComponent,
+-    NavigationComponent
++    NavigationComponent,
++    PortfolioComponent,
++    ProjectDetailComponent
+   ],
+   imports: [
+     BrowserModule,
+diff --git a/src/app/navigation/navigation.component.ts b/src/app/navigation/navigation.component.ts
+index c9c5abe..a12fbde 100644
+--- a/src/app/navigation/navigation.component.ts
++++ b/src/app/navigation/navigation.component.ts
+@@ -20,7 +20,7 @@ export class NavigationComponent {
+   navLinks = [
+     { label: 'Home', route: '/', icon: 'home', exact: true },
+     { label: 'Resume', route: '/resume', icon: 'resume', exact: false },
+-    { label: 'Portfolio', route: '/about', icon: 'portfolio', exact: false },
++    { label: 'Portfolio', route: '/portfolio', icon: 'portfolio', exact: false },
+     { label: 'Contact', route: '/contact', icon: 'contact', exact: false },
+   ];
+ 
+diff --git a/src/app/portfolio/portfolio.component.css b/src/app/portfolio/portfolio.component.css
+new file mode 100644
+index 0000000..617d3f7
+--- /dev/null
++++ b/src/app/portfolio/portfolio.component.css
+@@ -0,0 +1,48 @@
++.portfolio__panel {
++  padding: 0 25px 25px;
++  background: white;
++  border-top-left-radius: 15px;
++  border-top-right-radius: 15px;
++}
++.portfolio__title { margin: 0; }
++
++.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
++.filters__btn {
++  border: 1px solid #cfe3e3;
++  background: #fff;
++  color: #2f4858;
++  padding: 6px 14px;
++  border-radius: 999px;
++  font-size: 14px;
++  font-weight: 600;
++}
++.filters__btn:hover { border-color: #118385; }
++.filters__btn--active { background: #118385; border-color: #118385; color: #fff; }
++.filters__btn:focus-visible, .card__action:focus-visible { outline: 2px solid #118385; outline-offset: 2px; }
++
++.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
++.card {
++  display: flex; flex-direction: column;
++  border: 1px solid #e6eeee; border-radius: 15px; overflow: hidden;
++  background: #fff; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.06);
++}
++.card__thumb { aspect-ratio: 16 / 9; background: #eef6f6; }
++.card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
++.card__thumb--empty { background: linear-gradient(135deg, #e3f1f1, #f3f8f8); }
++.card__body { display: flex; flex-direction: column; gap: 10px; padding: 16px; flex: 1; }
++.card__title { margin: 0; font-size: 17px; color: #2f4858; }
++.card__summary { margin: 0; font-size: 14px; line-height: 1.55; color: #4a5b66; }
++
++.badge { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #e3f1f1; color: #0d6667; }
++.badge--own-product { background: #118385; color: #fff; }
++.badge--innovation { background: #fff3dc; color: #8a5a00; }
++
++.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
++.tags li { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #f1f4f6; color: #3b4d59; }
++
++.card__action {
++  margin-top: auto; align-self: flex-start;
++  font-size: 14px; font-weight: 700; color: #118385; text-decoration: none;
++}
++.card__action:hover { text-decoration: underline; }
++.empty { color: #4a5b66; }
+diff --git a/src/app/portfolio/portfolio.component.html b/src/app/portfolio/portfolio.component.html
+new file mode 100644
+index 0000000..7ddc5f8
+--- /dev/null
++++ b/src/app/portfolio/portfolio.component.html
+@@ -0,0 +1,41 @@
++<div class="portfolio">
++  <div class="portfolio__panel">
++    <div class="title-padding flex-col">
++      <h2 class="content-font-stle portfolio__title">Portfolio</h2>
++      <span class="title_separate"></span>
++    </div>
++
++    <div class="filters" role="group" aria-label="Filter projects by category">
++      <button
++        *ngFor="let filter of filters"
++        type="button"
++        class="filters__btn"
++        [class.filters__btn--active]="filter === activeFilter"
++        [attr.aria-pressed]="filter === activeFilter"
++        (click)="setFilter(filter)">
++        {{ filter }}
++      </button>
++    </div>
++
++    <div class="cards">
++      <article class="card" *ngFor="let project of visibleProjects; trackBy: trackBySlug">
++        <div class="card__thumb" [class.card__thumb--empty]="!project.thumbnail">
++          <img *ngIf="project.thumbnail" [src]="project.thumbnail" [alt]="project.title + ' screenshot'" loading="lazy" />
++        </div>
++        <div class="card__body">
++          <span [class]="badgeClass(project.category)">{{ project.category }}</span>
++          <h3 class="card__title">{{ project.title }}</h3>
++          <p class="card__summary">{{ project.summary }}</p>
++          <ul class="tags" *ngIf="project.technologies.length" aria-label="Technologies">
++            <li *ngFor="let tech of project.technologies">{{ tech }}</li>
++          </ul>
++          <a class="card__action" [routerLink]="['/portfolio', project.slug]">
++            {{ project.category === 'Innovation' ? 'View Concept' : 'View Case Study' }}
++          </a>
++        </div>
++      </article>
++    </div>
++
++    <p class="empty" *ngIf="!visibleProjects.length">No projects in this category yet.</p>
++  </div>
++</div>
+diff --git a/src/app/portfolio/portfolio.component.ts b/src/app/portfolio/portfolio.component.ts
+new file mode 100644
+index 0000000..e9da616
+--- /dev/null
++++ b/src/app/portfolio/portfolio.component.ts
+@@ -0,0 +1,41 @@
++import { Component } from '@angular/core';
++import { PROJECTS, Project, ProjectCategory } from './projects.data';
++
++type Filter = 'All' | ProjectCategory;
++
++@Component({
++  selector: 'app-portfolio',
++  templateUrl: './portfolio.component.html',
++  styleUrl: './portfolio.component.css'
++})
++export class PortfolioComponent {
++  readonly projects: Project[] = PROJECTS;
++
++  // Only categories that actually have projects are offered as filters.
++  readonly filters: Filter[] = [
++    'All',
++    ...(['Own Product', 'Professional', 'Client Work', 'Innovation'] as ProjectCategory[]).filter((c) =>
++      PROJECTS.some((p) => p.category === c)
++    )
++  ];
++
++  activeFilter: Filter = 'All';
++
++  get visibleProjects(): Project[] {
++    return this.activeFilter === 'All'
++      ? this.projects
++      : this.projects.filter((p) => p.category === this.activeFilter);
++  }
++
++  setFilter(filter: Filter): void {
++    this.activeFilter = filter;
++  }
++
++  trackBySlug(_: number, project: Project): string {
++    return project.slug;
++  }
++
++  badgeClass(category: ProjectCategory): string {
++    return 'badge badge--' + category.toLowerCase().replace(/\s+/g, '-');
++  }
++}
+diff --git a/src/app/portfolio/project-detail/project-detail.component.css b/src/app/portfolio/project-detail/project-detail.component.css
+new file mode 100644
+index 0000000..aad450e
+--- /dev/null
++++ b/src/app/portfolio/project-detail/project-detail.component.css
+@@ -0,0 +1,18 @@
++.detail { padding: 0 25px 25px; background: white; border-top-left-radius: 15px; border-top-right-radius: 15px; }
++.detail__title { margin: 0; }
++.detail__back { display: inline-block; padding-top: 20px; color: #118385; font-weight: 700; text-decoration: none; font-size: 14px; }
++.detail__back:hover { text-decoration: underline; }
++section { max-width: 70ch; }
++h3 { margin: 22px 0 6px; font-size: 16px; color: #2f4858; }
++p, li { font-size: 15px; line-height: 1.6; color: #4a5b66; }
++p { margin: 0; }
++ul { margin: 0; padding-left: 20px; }
++.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #e3f1f1; color: #0d6667; }
++.badge--own-product { background: #118385; color: #fff; }
++.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
++.tags li { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #f1f4f6; color: #3b4d59; }
++.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
++.shots img { width: 100%; border-radius: 10px; border: 1px solid #e6eeee; }
++.detail__note { margin-top: 22px; font-size: 13px; font-style: italic; }
++.detail__links { margin-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; }
++.detail__links a { color: #118385; font-weight: 700; }
+diff --git a/src/app/portfolio/project-detail/project-detail.component.html b/src/app/portfolio/project-detail/project-detail.component.html
+new file mode 100644
+index 0000000..5531132
+--- /dev/null
++++ b/src/app/portfolio/project-detail/project-detail.component.html
+@@ -0,0 +1,72 @@
++<div class="detail">
++  <ng-container *ngIf="project$ | async as project; else notFound">
++    <a class="detail__back" routerLink="/portfolio">&larr; Back to Portfolio</a>
++
++    <div class="title-padding flex-col">
++      <h2 class="content-font-stle detail__title">{{ project.title }}</h2>
++      <span class="title_separate"></span>
++    </div>
++    <span class="badge" [class.badge--own-product]="project.category === 'Own Product'">{{ project.category }}</span>
++
++    <section>
++      <h3>Project Overview</h3>
++      <p>{{ project.overview }}</p>
++    </section>
++
++    <section *ngIf="project.purpose">
++      <h3>Purpose</h3>
++      <p>{{ project.purpose }}</p>
++    </section>
++
++    <section>
++      <h3>My Role</h3>
++      <p>{{ project.role }}</p>
++    </section>
++
++    <section>
++      <h3>My Contributions</h3>
++      <ul><li *ngFor="let item of project.contributions">{{ item }}</li></ul>
++    </section>
++
++    <section *ngIf="project.features?.length">
++      <h3>Key Features</h3>
++      <ul><li *ngFor="let item of project.features">{{ item }}</li></ul>
++    </section>
++
++    <section *ngIf="project.technologies.length">
++      <h3>Technologies Used</h3>
++      <ul class="tags"><li *ngFor="let tech of project.technologies">{{ tech }}</li></ul>
++    </section>
++
++    <section *ngIf="project.challenges">
++      <h3>Challenges and Solutions</h3>
++      <p>{{ project.challenges }}</p>
++    </section>
++
++    <section *ngIf="project.screenshots?.length">
++      <h3>Screenshots</h3>
++      <div class="shots">
++        <img *ngFor="let src of project.screenshots" [src]="src" [alt]="project.title + ' screenshot'" loading="lazy" />
++      </div>
++    </section>
++
++    <section *ngIf="project.learnings">
++      <h3>Learnings</h3>
++      <p>{{ project.learnings }}</p>
++    </section>
++
++    <p class="detail__note" *ngIf="project.note">{{ project.note }}</p>
++
++    <p *ngIf="project.links?.length" class="detail__links">
++      <a *ngFor="let link of project.links" [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
++    </p>
++  </ng-container>
++
++  <ng-template #notFound>
++    <div class="title-padding flex-col">
++      <h2 class="content-font-stle detail__title">Project not found</h2>
++      <span class="title_separate"></span>
++    </div>
++    <a class="detail__back" routerLink="/portfolio">&larr; Back to Portfolio</a>
++  </ng-template>
++</div>
+diff --git a/src/app/portfolio/project-detail/project-detail.component.ts b/src/app/portfolio/project-detail/project-detail.component.ts
+new file mode 100644
+index 0000000..7c4546c
+--- /dev/null
++++ b/src/app/portfolio/project-detail/project-detail.component.ts
+@@ -0,0 +1,17 @@
++import { Component } from '@angular/core';
++import { ActivatedRoute } from '@angular/router';
++import { map } from 'rxjs';
++import { PROJECTS, Project } from '../projects.data';
++
++@Component({
++  selector: 'app-project-detail',
++  templateUrl: './project-detail.component.html',
++  styleUrl: './project-detail.component.css'
++})
++export class ProjectDetailComponent {
++  project$ = this.route.paramMap.pipe(
++    map((params): Project | undefined => PROJECTS.find((p) => p.slug === params.get('slug')))
++  );
++
++  constructor(private route: ActivatedRoute) {}
++}
+diff --git a/src/app/portfolio/projects.data.ts b/src/app/portfolio/projects.data.ts
+new file mode 100644
+index 0000000..7178aac
+--- /dev/null
++++ b/src/app/portfolio/projects.data.ts
+@@ -0,0 +1,138 @@
++export type ProjectCategory = 'Own Product' | 'Professional' | 'Client Work' | 'Innovation';
++
++export interface ProjectLink {
++  label: string;
++  url: string;
++}
++
++export interface Project {
++  slug: string;
++  title: string;
++  category: ProjectCategory;
++  summary: string;
++  overview: string;
++  purpose?: string;
++  role: string;
++  contributions: string[];
++  features?: string[];
++  technologies: string[];
++  challenges?: string;
++  learnings?: string;
++  note?: string;
++  thumbnail?: string;
++  screenshots?: string[];
++  links?: ProjectLink[];
++}
++
++export const PROJECTS: Project[] = [
++  {
++    slug: 'digital-cyber-seva',
++    title: 'Digital Cyber Seva',
++    category: 'Own Product',
++    summary:
++      'A full-stack platform for service requests, document handling and manual payment verification, with a customer app and a separate admin panel.',
++    overview:
++      'Digital Cyber Seva lets customers browse services, raise a request, upload documents and submit payment proof. An operator then verifies the payment, updates the request status and uploads the final document for the customer to download. It is made up of three parts: a Spring Boot backend, an Angular admin panel and an Ionic Angular customer app.',
++    purpose:
++      'To move the request, document and payment follow-up of a service centre into one trackable flow, with every request identified by a tracking ID.',
++    role: 'Product owner, designer and developer of Version 1. I conceived the idea and took it from planning to the first working version.',
++    contributions: [
++      'Defined the original idea, product scope and the customer and admin flows',
++      'Designed the product structure and user experience',
++      'Developed Version 1 across the backend, admin panel and customer app',
++      'Chose the authentication model: mobile number with a 4-digit security PIN for customers, password login for admins, and no OTP',
++      'Continue to own the product direction'
++    ],
++    features: [
++      'Browse categories and services',
++      'Create a request with a tracking ID',
++      'Upload and delete request documents',
++      'Submit payment proof (UPI ID or screenshot) for manual verification',
++      'Admin queue to verify payments, update status and upload the final document',
++      'Account deletion requests with admin approval and delayed cleanup'
++    ],
++    technologies: ['Spring Boot', 'Java 17', 'MySQL', 'Angular', 'Ionic', 'Capacitor', 'JWT'],
++    links: [{ label: 'Source on GitHub', url: 'https://github.com/Subhadeep075/digital-cyber-seva' }]
++  },
++  {
++    slug: 'medics-easy-subscription',
++    title: 'Medics Easy Subscription',
++    category: 'Professional',
++    summary:
++      'A healthcare subscription application with four plans, invoice generation and online payment, built during my time at UBQ Technologies.',
++    overview:
++      'Medics Easy is a subscription-based healthcare application built on the MEAN stack. Users choose from four subscription plans, pay online and receive an invoice.',
++    role: 'Developer at UBQ Technologies, working on the frontend, invoicing and payment integration.',
++    contributions: [
++      'Built the application frontend',
++      'Implemented invoice generation',
++      'Integrated the Razorpay payment gateway'
++    ],
++    features: ['Four subscription plans', 'Subscription management', 'Invoice generation', 'Online payment with Razorpay'],
++    technologies: ['MongoDB', 'Express', 'Angular', 'Node.js', 'Razorpay'],
++    note: 'This is a company project. Source code and internal details are not shared.',
++    links: [{ label: 'Visit website', url: 'https://www.medicseasy.com/' }]
++  },
++  {
++    slug: 'doctor-appointment-portal',
++    title: 'Doctor Appointment Portal',
++    category: 'Professional',
++    summary:
++      'An Angular appointment booking application with a four-step offline booking flow and Razorpay payment, including a pay-later option.',
++    overview:
++      'A healthcare appointment booking application where a patient books an offline (in-person) appointment through a guided four-step flow and can either pay online or choose to pay later.',
++    role: 'Frontend developer at UBQ Technologies.',
++    contributions: [
++      'Built the Angular frontend and the UI/UX of the booking flow',
++      'Implemented the four-step offline appointment booking workflow',
++      'Integrated Razorpay for online payment',
++      'Implemented the pay-later option'
++    ],
++    features: ['Four-step offline appointment booking', 'Razorpay online payment', 'Pay-later option'],
++    technologies: ['Angular', 'Razorpay'],
++    note: 'This is a company project. Source code and internal details are not shared.'
++  },
++  {
++    slug: 'medics-hospital-management',
++    title: 'Medics – Hospital Management Application',
++    category: 'Professional',
++    summary:
++      'A healthcare product used in hospital environments, where I worked on frontend features, product support and issue resolution.',
++    overview:
++      'Medics is a hospital management product used in hospital environments. It is built and maintained by a team; this entry describes only my part of the work.',
++    role: 'Developer and later support engineer on an existing company product, as part of a team.',
++    contributions: [
++      'Frontend and application work on the product',
++      'Adapting features between the BO Desktop and user versions',
++      'Product support, including handling critical and high-priority issues',
++      'Feature enhancements and issue resolution'
++    ],
++    technologies: [],
++    note: 'This is a company product built by a team. Source code and internal details are not shared.',
++    links: [{ label: 'Visit website', url: 'https://www.medicsprime.com/' }]
++  },
++  {
++    slug: 'agro-companion-solar-drone',
++    title: 'Agro Companion Solar Drone',
++    category: 'Innovation',
++    summary:
++      'A concept design for a solar-assisted agricultural drone that sprays pesticide and spreads dry fertilizer. A team concept, not a software product.',
++    overview:
++      'A concept for a quadcopter drone that carries two removable containers: a 10 kg dry fertilizer container with a rotational stopper mechanism, and a 15 litre pesticide tank with two centrifugal pumps feeding a rotating sprayer. A thin-film solar panel charges a secondary battery that takes over when the main battery drops below 10%. The design is documented with working principles, formulas, flowcharts and a material list.',
++    purpose:
++      'To reduce farmers\u2019 direct contact with fertilizers and pesticides and to cover a field faster than manual or vehicle-based spraying.',
++    role: 'One of the co-authors of the concept, developed with a team.',
++    contributions: [
++      'Co-authored the concept and its documentation with the team',
++      'The work is registered with the Copyright Office, Government of India, as a literary/dramatic work (Registration No. L-98123/2021), with several listed co-authors'
++    ],
++    features: [
++      'Removable fertilizer and pesticide containers',
++      'Thread-direction based rotational stopper for dry fertilizer release',
++      'Solar-assisted secondary battery with changeover',
++      'GPS navigation, camera and sensor feedback in the proposed flow'
++    ],
++    technologies: ['Quadcopter', 'BLDC motors', 'Solar charging', 'GPS', 'Ultrasonic sensor'],
++    note: 'This is a concept and design document. A working prototype is not claimed.'
++  }
++];

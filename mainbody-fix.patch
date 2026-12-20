@@ -1,0 +1,12 @@
+diff --git a/src/app/app.component.css b/src/app/app.component.css
+index c725d4a..b146345 100644
+--- a/src/app/app.component.css
++++ b/src/app/app.component.css
+@@ -9,6 +9,7 @@
+     font-size: 0.9375rem;
+     font-weight: 400;
+     line-height: 1.40;
++    display: flow-root;
+     overflow-x: hidden;
+     overflow-x: clip;
+     -ms-overflow-style: scrollbar;

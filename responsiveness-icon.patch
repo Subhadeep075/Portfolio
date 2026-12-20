@@ -1,0 +1,28 @@
+diff --git a/src/app/home/home.component.html b/src/app/home/home.component.html
+index 9ee03a0..4b6f89c 100644
+--- a/src/app/home/home.component.html
++++ b/src/app/home/home.component.html
+@@ -105,7 +105,7 @@
+ 
+                     <div class="grid-content-box service-card" [class.service-card--expanded]="isServiceExpanded(2)">
+                       <div class="service-icon-wrap">
+-                        <img class="service-icon service-icon--wide" src="/assets/icons-adaptive.svg" alt="" width="40px" />
++                        <img class="service-icon" src="/assets/icon-responsive.svg" alt="" width="35px" />
+                       </div>
+                       <div class="flex-col service-copy">
+                         <label class="sub-content-title">Responsiveness</label>
+diff --git a/src/assets/icon-responsive.svg b/src/assets/icon-responsive.svg
+new file mode 100644
+index 0000000..a034c99
+--- /dev/null
++++ b/src/assets/icon-responsive.svg
+@@ -0,0 +1,9 @@
++<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
++<rect x="14" y="6" width="24" height="18" rx="2" fill="#077576" fill-opacity="0.05"/>
++<rect x="14" y="6" width="24" height="18" rx="2" stroke="#077576" stroke-width="1.5"/>
++<path d="M26 24V30M20 30H32" stroke="#077576" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
++<path d="M19 12.5H33M19 16.5H27" stroke="#077576" stroke-width="1.5" stroke-linecap="round"/>
++<rect x="3" y="15" width="8.5" height="19" rx="2" fill="#077576" fill-opacity="0.05"/>
++<rect x="3" y="15" width="8.5" height="19" rx="2" stroke="#077576" stroke-width="1.5"/>
++<path d="M6 31H8.5" stroke="#077576" stroke-width="1.5" stroke-linecap="round"/>
++</svg>

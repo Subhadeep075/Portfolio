@@ -1,0 +1,199 @@
+diff --git a/src/app/app.component.css b/src/app/app.component.css
+index b146345..7935cce 100644
+--- a/src/app/app.component.css
++++ b/src/app/app.component.css
+@@ -65,24 +65,6 @@ app-profile {
+     width: 100%;
+ }
+ 
+-.page-content.profile-locked {
+-    min-height: calc(100vh - var(--profile-lock-top) + 2rem);
+-}
+-
+-.page-content.profile-locked .detail-exp {
+-    position: fixed;
+-    top: var(--profile-lock-top);
+-    height: calc(100vh - 3.5rem);
+-    border-radius: 15px;
+-    overflow-x: hidden;
+-    overflow-y: auto;
+-    z-index: 80;
+-}
+-
+-.page-content.profile-locked .top-nav-wrap {
+-    display: none;
+-}
+-
+ .top-nav-wrap {
+     position: relative;
+     z-index: 50;
+@@ -137,18 +119,4 @@ app-profile {
+         width: 100%;
+     }
+ 
+-    .page-content.profile-locked .detail-exp {
+-        position: static;
+-        width: auto !important;
+-        height: auto;
+-        overflow: visible;
+-    }
+-
+-    .page-content.profile-locked .top-nav-wrap {
+-        display: block;
+-    }
+-
+-    .page-content.profile-locked {
+-        min-height: 0;
+-    }
+ }
+diff --git a/src/app/app.component.html b/src/app/app.component.html
+index e48ebc3..409ce8a 100644
+--- a/src/app/app.component.html
++++ b/src/app/app.component.html
+@@ -1,12 +1,9 @@
+ <div mainBody class="bg-triangles">
+   <div class="page-shell">
+-    <div class="page-content" [class.profile-locked]="isProfileFixed" #pageContent>
+-      <app-profile (fixedModeChange)="onProfileFixedModeChange($event)"></app-profile>
++    <div class="page-content">
++      <app-profile></app-profile>
+ 
+-      <div
+-        class="detail-exp"
+-        [style.left.px]="isProfileFixed ? fixedDetailLeftPx : null"
+-        [style.width.px]="isProfileFixed ? fixedDetailWidthPx : null">
++      <div class="detail-exp">
+         <div class="top-nav-wrap">
+           <app-navigation></app-navigation>
+         </div>
+diff --git a/src/app/app.component.ts b/src/app/app.component.ts
+index e7af2f8..34613d6 100644
+--- a/src/app/app.component.ts
++++ b/src/app/app.component.ts
+@@ -1,4 +1,4 @@
+-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
++import { Component, HostListener } from '@angular/core';
+ 
+ @Component({
+   selector: 'app-root',
+@@ -8,52 +8,9 @@ import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+ export class AppComponent {
+   title = 'portfolio';
+   showFloatingNav = false;
+-  isProfileFixed = false;
+-  fixedDetailLeftPx: number | null = null;
+-  fixedDetailWidthPx: number | null = null;
+-
+-  @ViewChild('pageContent', { static: true })
+-  pageContent!: ElementRef<HTMLElement>;
+-
+-  onProfileFixedModeChange(isFixed: boolean): void {
+-    if (isFixed) {
+-      this.updateFixedDetailMetrics();
+-    }
+-
+-    this.isProfileFixed = isFixed;
+-
+-    if (!isFixed) {
+-      this.fixedDetailLeftPx = null;
+-      this.fixedDetailWidthPx = null;
+-    }
+-  }
+ 
+   @HostListener('window:scroll')
+   onWindowScroll(): void {
+     this.showFloatingNav = window.scrollY > 40;
+   }
+-
+-  @HostListener('window:resize')
+-  onWindowResize(): void {
+-    if (this.isProfileFixed) {
+-      this.updateFixedDetailMetrics();
+-    }
+-  }
+-
+-  private updateFixedDetailMetrics(): void {
+-    const pageElement = this.pageContent?.nativeElement;
+-    const profileHost = pageElement?.querySelector('app-profile');
+-    if (!pageElement || !profileHost) {
+-      return;
+-    }
+-
+-    const pageRect = pageElement.getBoundingClientRect();
+-    const profileRect = profileHost.getBoundingClientRect();
+-    const pageStyles = getComputedStyle(pageElement);
+-    const columnGap = Number.parseFloat(pageStyles.columnGap || pageStyles.gap) || 0;
+-
+-    this.fixedDetailLeftPx = profileRect.right + columnGap;
+-    this.fixedDetailWidthPx = Math.max(0, pageRect.right - this.fixedDetailLeftPx);
+-  }
+-
+ }
+diff --git a/src/app/profile/profile.component.ts b/src/app/profile/profile.component.ts
+index 8cf3965..de3962a 100644
+--- a/src/app/profile/profile.component.ts
++++ b/src/app/profile/profile.component.ts
+@@ -4,8 +4,6 @@ import {
+   ElementRef,
+   HostListener,
+   Inject,
+-  EventEmitter,
+-  Output,
+   PLATFORM_ID,
+   ViewChild,
+ } from '@angular/core';
+@@ -18,7 +16,6 @@ import { isPlatformBrowser } from '@angular/common';
+ })
+ export class ProfileComponent implements AfterViewInit {
+   isScrolledDown = false;
+-  isFixedMode = false;
+ 
+   readonly location = 'Bengaluru, India';
+   readonly email = 'subhadeep.pal1999@gmail.com';
+@@ -34,7 +31,6 @@ export class ProfileComponent implements AfterViewInit {
+ 
+   private progressFrameId: number | null = null;
+ 
+-  @Output() fixedModeChange = new EventEmitter<boolean>();
+ 
+   @ViewChild('containerElement', { static: true })
+   containerElement!: ElementRef<HTMLElement>;
+@@ -89,37 +85,8 @@ export class ProfileComponent implements AfterViewInit {
+     });
+   }
+ 
+-  /**
+-   * The sidebar is plain `position: sticky`. The right panel switches to its own scrolling
+-   * ("locked") exactly while the sidebar is stuck at the lock offset, and switches back the moment
+-   * the sidebar leaves it, so both always move together and nothing needs a position handover.
+-   */
++  /** The sidebar is plain `position: sticky` (see app.component.css); only the avatar state is tracked here. */
+   private syncProfileState(): void {
+     this.isScrolledDown = window.scrollY > 8;
+-
+-    const profileElement = this.containerElement?.nativeElement;
+-    if (!profileElement || window.innerWidth <= 1024) {
+-      this.setFixedMode(false);
+-      return;
+-    }
+-
+-    const stuckTopPx = this.getLockTopPx() + 0.5;
+-    const isStuck = profileElement.getBoundingClientRect().top <= stuckTopPx;
+-    this.setFixedMode(isStuck);
+-  }
+-
+-  private getLockTopPx(): number {
+-    const rootFontSize =
+-      Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+-    return 1.75 * rootFontSize;
+-  }
+-
+-  private setFixedMode(isFixed: boolean): void {
+-    if (this.isFixedMode === isFixed) {
+-      return;
+-    }
+-
+-    this.isFixedMode = isFixed;
+-    this.fixedModeChange.emit(isFixed);
+   }
+ }
