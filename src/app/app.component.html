@@ -1,17 +1,14 @@
 <div mainBody class="bg-triangles">
   <div class="page-shell">
-    <div class="page-content" [class.profile-locked]="isProfileFixed" #pageContent>
-      <app-profile (fixedModeChange)="onProfileFixedModeChange($event)"></app-profile>
+    <div class="page-content">
+      <app-profile></app-profile>
 
-      <div
-        class="detail-exp"
-        [style.left.px]="isProfileFixed ? fixedDetailLeftPx : null"
-        [style.width.px]="isProfileFixed ? fixedDetailWidthPx : null">
-        <div class="top-nav-wrap">
+      <div class="detail-exp">
+        <div class="top-nav-wrap" #navWrap>
           <app-navigation></app-navigation>
         </div>
 
-        <div>
+        <div class="content-clip" #contentClip>
           <router-outlet></router-outlet>
         </div>
       </div>

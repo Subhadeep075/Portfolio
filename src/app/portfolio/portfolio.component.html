@@ -1,0 +1,51 @@
+<div class="portfolio">
+  <div class="portfolio__panel">
+    <div class="title-padding flex-col">
+      <h2 class="content-font-stle portfolio__title">Portfolio</h2>
+      <span class="title_separate"></span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects by category">
+      <button
+        *ngFor="let filter of filters"
+        type="button"
+        class="filters__btn"
+        [class.filters__btn--active]="filter === activeFilter"
+        [attr.aria-pressed]="filter === activeFilter"
+        (click)="setFilter(filter)">
+        {{ filter }}
+      </button>
+    </div>
+
+    <div class="cards">
+      <article class="card" *ngFor="let project of visibleProjects; trackBy: trackBySlug">
+        <div class="card__thumb card__thumb--brand" *ngIf="project.brand as brand">
+          <img *ngIf="brand.productLogo; else productText" class="brand__product-logo" [src]="brand.productLogo" [alt]="brand.productName" />
+          <ng-template #productText><span class="brand__product">{{ brand.productName }}</span></ng-template>
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__by">Built at</span>
+          <img class="brand__logo" [src]="brand.companyLogo" [alt]="brand.company" />
+        </div>
+        <div class="card__thumb" *ngIf="!project.brand" [class.card__thumb--empty]="!project.thumbnail">
+          <img *ngIf="project.thumbnail" [src]="project.thumbnail" [alt]="project.title + ' illustration'" loading="lazy" />
+        </div>
+        <div class="card__body">
+          <div class="badges">
+            <span [class]="badgeClass(project.category)">{{ project.category }}</span>
+            <span class="badge badge--highlight" *ngIf="project.highlight">{{ project.highlight }}</span>
+          </div>
+          <h3 class="card__title">{{ project.title }}</h3>
+          <p class="card__summary">{{ project.summary }}</p>
+          <ul class="tags" *ngIf="project.technologies.length" aria-label="Technologies">
+            <li *ngFor="let tech of project.technologies">{{ tech }}</li>
+          </ul>
+          <a class="card__action" [routerLink]="['/portfolio', project.slug]">
+            {{ project.category === 'Innovation' ? 'View Concept' : 'View Case Study' }}
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <p class="empty" *ngIf="!visibleProjects.length">No projects in this category yet.</p>
+  </div>
+</div>

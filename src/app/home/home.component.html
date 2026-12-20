@@ -105,7 +105,7 @@
 
                     <div class="grid-content-box service-card" [class.service-card--expanded]="isServiceExpanded(2)">
                       <div class="service-icon-wrap">
-                        <img class="service-icon service-icon--wide" src="/assets/icons-adaptive.svg" alt="" width="40px" />
+                        <img class="service-icon" src="/assets/icon-responsive.svg" alt="" width="35px" />
                       </div>
                       <div class="flex-col service-copy">
                         <label class="sub-content-title">Responsiveness</label>
@@ -179,8 +179,12 @@
                               </clipPath>
                             </defs>
                             <g class="avatar__hexagon">
+                              <polygon
+                                points="42 1.5 82.5 21.5 82.5 63.5 42 83.5 1.5 63.5 1.5 21.5"
+                                [attr.fill]="testimonial.bg || '#e3f1f1'" />
                               <image
-                                xlink:href="/assets/avatar-4.jpg"
+                                [attr.href]="testimonial.image"
+                                preserveAspectRatio="xMidYMax slice"
                                 height="100%"
                                 width="100%"
                                 [attr.clip-path]="'url(#avatar-hexagon-' + idx + ')'">

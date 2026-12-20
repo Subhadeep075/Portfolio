@@ -23,20 +23,26 @@ declare const Swiper: any;
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   testimonials = [
     {
-      name: 'Delayla',
-      message: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, facilis?',
+      name: 'Sanjay Mallik',
+      message: 'A skilled professional with strong technical expertise, excellent problem-solving abilities, and a collaborative approach to delivering quality solutions. His dedication, communication, and teamwork make him a valuable asset to any organization.',
+      image: '/assets/SanjayAdityaMallik.png',
+      bg: '#cfe3e3',
     },
     {
       name: 'Delaylala',
       message: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quos explicabo quae sapiente provident totam.',
+      image: '/assets/SanjayAdityaMallikCentreHead.png',
+      fit: 'xMidYMid slice',
     },
     {
       name: 'Tanya Ruiz',
       message: 'Felecia was hired to create a corporate identity. We were very pleased with the work done. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quos explicabo quae sapiente provident totam.',
+      image: '/assets/avatar-4.jpg',
     },
     {
       name: 'Thomas Castro',
       message: 'Thanks to the skill of Felecia, we have a design that we can be proud of.',
+      image: '/assets/avatar-4.jpg',
     },
   ];
 

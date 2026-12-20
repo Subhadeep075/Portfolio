@@ -1,0 +1,35 @@
+<svg width="400" height="200" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a customer mobile app and an admin panel connected to a server">
+<rect width="400" height="200" fill="#eef6f6"/>
+<g stroke="#077576" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- admin panel window -->
+<rect x="140" y="28" width="176" height="122" rx="8" fill="#ffffff"/>
+<path d="M140 46H316"/>
+<circle cx="152" cy="37" r="1.6" fill="#077576"/><circle cx="160" cy="37" r="1.6" fill="#077576"/><circle cx="168" cy="37" r="1.6" fill="#077576"/>
+<path d="M172 58H212M172 76H206M172 94H214M172 112H208"/>
+<rect x="258" y="53" width="42" height="10" rx="5" fill="#f0b04c" stroke="#f0b04c"/>
+<rect x="258" y="71" width="42" height="10" rx="5" fill="#077576" fill-opacity="0.18"/>
+<rect x="258" y="89" width="42" height="10" rx="5" fill="#077576" fill-opacity="0.18"/>
+<rect x="258" y="107" width="42" height="10" rx="5" fill="#077576" fill-opacity="0.18"/>
+<circle cx="294" cy="135" r="9" fill="#077576" fill-opacity="0.14"/>
+<path d="M289.5 135L292.7 138.2L298.5 132"/>
+<!-- customer phone -->
+<rect x="52" y="50" width="66" height="122" rx="11" fill="#ffffff"/>
+<path d="M76 58H94"/>
+<rect x="62" y="72" width="46" height="8" rx="3" fill="#077576" fill-opacity="0.18"/>
+<path d="M66 92H74M80 92H104M66 106H74M80 106H98M66 120H74M80 120H102"/>
+<rect x="62" y="140" width="46" height="14" rx="7" fill="#077576"/>
+<!-- link phone to admin panel -->
+<path d="M118 100H140" stroke-dasharray="3 4"/>
+<!-- server / database -->
+<path d="M334 92V124"/><path d="M370 92V124"/>
+<ellipse cx="352" cy="92" rx="18" ry="6" fill="#ffffff"/>
+<path d="M334 108C334 115 370 115 370 108M334 124C334 131 370 131 370 124"/>
+<path d="M370 124"/>
+<path d="M316 108H334" stroke-dasharray="3 4"/>
+<!-- document -->
+<path d="M340 36H358L366 44V66H340Z" fill="#ffffff"/>
+<path d="M358 36V44H366M346 54H360M346 60H356"/>
+<!-- code brackets -->
+<path d="M24 152L14 162L24 172M38 152L48 162L38 172M34 150L28 174" stroke-opacity="0.7"/>
+</g>
+</svg>

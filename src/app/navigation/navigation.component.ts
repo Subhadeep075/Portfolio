@@ -20,7 +20,7 @@ export class NavigationComponent {
   navLinks = [
     { label: 'Home', route: '/', icon: 'home', exact: true },
     { label: 'Resume', route: '/resume', icon: 'resume', exact: false },
-    { label: 'Portfolio', route: '/about', icon: 'portfolio', exact: false },
+    { label: 'Portfolio', route: '/portfolio', icon: 'portfolio', exact: false },
     { label: 'Contact', route: '/contact', icon: 'contact', exact: false },
   ];
 

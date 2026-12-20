@@ -10,11 +10,15 @@ import { AboutComponent } from './about/about.component';
 import { ContactComponent } from './contact/contact.component';
 import { ProfileComponent } from './profile/profile.component';
 import { NavigationComponent } from './navigation/navigation.component';
+import { PortfolioComponent } from './portfolio/portfolio.component';
+import { ProjectDetailComponent } from './portfolio/project-detail/project-detail.component';
 
 const appRoutes: Routes = [
   {path: '',       component: HomeComponent},
   {path: 'resume', component: ResumeComponent},
-  {path: 'about',  component: AboutComponent},
+  {path: 'portfolio', component: PortfolioComponent},
+  {path: 'portfolio/:slug', component: ProjectDetailComponent},
+  {path: 'about', redirectTo: 'portfolio', pathMatch: 'full'},
   {path: 'contact',component: ContactComponent},
 ];
 
@@ -26,7 +30,9 @@ const appRoutes: Routes = [
     AboutComponent,
     ContactComponent,
     ProfileComponent,
-    NavigationComponent
+    NavigationComponent,
+    PortfolioComponent,
+    ProjectDetailComponent
   ],
   imports: [
     BrowserModule,

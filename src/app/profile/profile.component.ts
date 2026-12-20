@@ -4,8 +4,6 @@ import {
   ElementRef,
   HostListener,
   Inject,
-  EventEmitter,
-  Output,
   PLATFORM_ID,
   ViewChild,
 } from '@angular/core';
@@ -18,13 +16,21 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class ProfileComponent implements AfterViewInit {
   isScrolledDown = false;
-  isFixedMode = false;
-  fixedLeftPx: number | null = null;
 
-  private positionFrameId: number | null = null;
-  private transitionFrameId: number | null = null;
+  readonly location = 'Bengaluru, India';
+  readonly email = 'subhadeep.pal1999@gmail.com';
+  readonly emailName = this.email.split('@')[0];
+  readonly emailDomain = this.email.split('@')[1];
+  // Fill in the url for each profile. An entry with an empty url is shown but is not clickable.
+  readonly socials: { kind: 'github' | 'linkedin' | 'facebook' | 'x'; label: string; url: string }[] = [
+    { kind: 'github', label: 'GitHub', url: 'https://github.com/Subhadeep075' },
+    { kind: 'linkedin', label: 'LinkedIn', url: '' },
+    { kind: 'facebook', label: 'Facebook', url: '' },
+    { kind: 'x', label: 'X (Twitter)', url: '' }
+  ];
 
-  @Output() fixedModeChange = new EventEmitter<boolean>();
+  private progressFrameId: number | null = null;
+
 
   @ViewChild('containerElement', { static: true })
   containerElement!: ElementRef<HTMLElement>;
@@ -37,6 +43,7 @@ export class ProfileComponent implements AfterViewInit {
     }
 
     this.syncProfileState();
+    this.scheduleProgressUpdate();
   }
 
   @HostListener('window:scroll')
@@ -46,6 +53,7 @@ export class ProfileComponent implements AfterViewInit {
     }
 
     this.syncProfileState();
+    this.scheduleProgressUpdate();
   }
 
   @HostListener('window:resize')
@@ -57,124 +65,28 @@ export class ProfileComponent implements AfterViewInit {
     this.syncProfileState();
   }
 
-  private syncProfileState(): void {
-    this.isScrolledDown = window.scrollY > 8;
-    const canUseFixedMode = window.innerWidth > 1024;
-    const shouldTryFixedMode = this.isScrolledDown && canUseFixedMode;
-
-    if (!shouldTryFixedMode) {
-      this.disableFixedMode();
+  /** Avatar position follows the scroll amount (0 to 1) so it moves smoothly in both directions. */
+  private scheduleProgressUpdate(): void {
+    if (this.progressFrameId !== null) {
       return;
     }
 
-    if (this.isFixedMode) {
-      this.updateFixedMetrics();
-      return;
-    }
-
-    const profileElement = this.containerElement?.nativeElement;
-    if (!profileElement) {
-      return;
-    }
-
-    const lockStartTopPx = this.getLockTopPx() + 4;
-    const currentTopPx = profileElement.getBoundingClientRect().top;
-    const shouldLockNow = currentTopPx <= lockStartTopPx;
-    if (!shouldLockNow) {
-      return;
-    }
-
-    const previousTopPx = currentTopPx;
-    this.updateFixedMetrics();
-    this.setFixedMode(true);
-    this.animatePositionChange(previousTopPx);
-  }
-
-  private updateFixedMetrics(): void {
-    const profileElement = this.containerElement?.nativeElement;
-    if (!profileElement) {
-      return;
-    }
-
-    const anchorElement = profileElement.parentElement as HTMLElement | null;
-    const anchorRect = anchorElement?.getBoundingClientRect();
-    this.fixedLeftPx = anchorRect?.left ?? profileElement.getBoundingClientRect().left;
-  }
-
-  private getLockTopPx(): number {
-    const rootFontSize =
-      Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    return 1.75 * rootFontSize;
-  }
-
-  private disableFixedMode(): void {
-    const profileElement = this.containerElement?.nativeElement;
-    const previousTopPx = this.isFixedMode
-      ? profileElement?.getBoundingClientRect().top ?? null
-      : null;
-
-    this.setFixedMode(false);
-    this.fixedLeftPx = null;
-
-    if (previousTopPx !== null) {
-      this.animatePositionChange(previousTopPx);
-    }
-  }
-
-  private animatePositionChange(previousTopPx: number): void {
-    const profileElement = this.containerElement?.nativeElement;
-    if (!profileElement) {
-      return;
-    }
-
-    this.cancelPositionAnimation();
-    this.positionFrameId = requestAnimationFrame(() => {
-      const currentTopPx = profileElement.getBoundingClientRect().top;
-      const offsetPx = previousTopPx - currentTopPx;
-
-      if (Math.abs(offsetPx) < 0.5) {
-        this.positionFrameId = null;
+    this.progressFrameId = requestAnimationFrame(() => {
+      this.progressFrameId = null;
+      const element = this.containerElement?.nativeElement;
+      if (!element) {
         return;
       }
 
-      profileElement.style.transition = 'none';
-      profileElement.style.transform = `translateY(${offsetPx}px)`;
-      profileElement.getBoundingClientRect();
-
-      this.transitionFrameId = requestAnimationFrame(() => {
-        profileElement.style.transition = '';
-        profileElement.style.transform = '';
-        this.positionFrameId = null;
-        this.transitionFrameId = null;
-      });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const raw = Math.min(Math.max(window.scrollY / 96, 0), 1);
+      const progress = reduceMotion ? (window.scrollY > 8 ? 1 : 0) : raw * raw * (3 - 2 * raw);
+      element.style.setProperty('--p', progress.toFixed(3));
     });
   }
 
-  private cancelPositionAnimation(): void {
-    if (this.positionFrameId !== null) {
-      cancelAnimationFrame(this.positionFrameId);
-    }
-
-    if (this.transitionFrameId !== null) {
-      cancelAnimationFrame(this.transitionFrameId);
-    }
-
-    const profileElement = this.containerElement?.nativeElement;
-    if (profileElement) {
-      profileElement.style.transition = '';
-      profileElement.style.transform = '';
-    }
-
-    this.positionFrameId = null;
-    this.transitionFrameId = null;
-  }
-
-  private setFixedMode(isFixed: boolean): void {
-    if (this.isFixedMode === isFixed) {
-      return;
-    }
-
-    this.isFixedMode = isFixed;
-    this.fixedModeChange.emit(isFixed);
+  /** The sidebar is plain `position: sticky` (see app.component.css); only the avatar state is tracked here. */
+  private syncProfileState(): void {
+    this.isScrolledDown = window.scrollY > 8;
   }
 }

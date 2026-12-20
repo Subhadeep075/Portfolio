@@ -1,0 +1,87 @@
+<div class="detail">
+  <ng-container *ngIf="project$ | async as project; else notFound">
+    <a class="detail__back" routerLink="/portfolio">&larr; Back to Portfolio</a>
+
+    <div class="title-padding flex-col">
+      <h2 class="content-font-stle detail__title">{{ project.title }}</h2>
+      <span class="title_separate"></span>
+    </div>
+    <div class="badges">
+      <span class="badge" [class.badge--own-product]="project.category === 'Own Product'">{{ project.category }}</span>
+      <span class="badge badge--highlight" *ngIf="project.highlight">{{ project.highlight }}</span>
+    </div>
+
+    <div class="brandline" *ngIf="project.brand as brand">
+      <img [src]="brand.companyLogo" [alt]="brand.company" />
+      <span>{{ brand.productName }} &middot; built at {{ brand.company }}</span>
+    </div>
+
+    <img *ngIf="project.thumbnail" class="detail__art" [src]="project.thumbnail" [alt]="project.title + ' illustration'" />
+
+    <section>
+      <h3>Project Overview</h3>
+      <p>{{ project.overview }}</p>
+    </section>
+
+    <section *ngIf="project.purpose">
+      <h3>Purpose</h3>
+      <p>{{ project.purpose }}</p>
+    </section>
+
+    <section>
+      <h3>My Role</h3>
+      <p>{{ project.role }}</p>
+    </section>
+
+    <section>
+      <h3>My Contributions</h3>
+      <ul><li *ngFor="let item of project.contributions">{{ item }}</li></ul>
+    </section>
+
+    <section *ngIf="project.features?.length">
+      <h3>Key Features</h3>
+      <ul><li *ngFor="let item of project.features">{{ item }}</li></ul>
+    </section>
+
+    <section *ngIf="project.technologies.length">
+      <h3>Technologies Used</h3>
+      <ul class="tags"><li *ngFor="let tech of project.technologies">{{ tech }}</li></ul>
+    </section>
+
+    <section *ngIf="project.recognition?.length">
+      <h3>Recognition</h3>
+      <ul><li *ngFor="let item of project.recognition">{{ item }}</li></ul>
+    </section>
+
+    <section *ngIf="project.challenges">
+      <h3>Challenges and Solutions</h3>
+      <p>{{ project.challenges }}</p>
+    </section>
+
+    <section *ngIf="project.screenshots?.length">
+      <h3>Screenshots</h3>
+      <div class="shots">
+        <img *ngFor="let src of project.screenshots" [src]="src" [alt]="project.title + ' screenshot'" loading="lazy" />
+      </div>
+    </section>
+
+    <section *ngIf="project.learnings">
+      <h3>Learnings</h3>
+      <p>{{ project.learnings }}</p>
+    </section>
+
+    <p class="detail__note" *ngIf="project.note">{{ project.note }}</p>
+
+    <p *ngIf="project.links?.length" class="detail__links">
+      <a *ngFor="let link of project.links" [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+    </p>
+  </ng-container>
+
+  <ng-template #notFound>
+    <div class="title-padding flex-col">
+      <h2 class="content-font-stle detail__title">Project not found</h2>
+      <span class="title_separate"></span>
+    </div>
+    <a class="detail__back" routerLink="/portfolio">&larr; Back to Portfolio</a>
+  </ng-template>
+</div>

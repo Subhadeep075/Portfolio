@@ -9,7 +9,9 @@
     font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.40;
+    display: flow-root;
     overflow-x: hidden;
+    overflow-x: clip;
     -ms-overflow-style: scrollbar;
     -webkit-font-smoothing: antialiased;
 }
@@ -45,7 +47,7 @@ app-profile {
     flex: 0 0 min(var(--sidebar-width), 100%);
     margin-top: 2.12rem;
     position: sticky;
-    top: 0.65rem;
+    top: var(--profile-lock-top, 2.5rem);
     z-index: 90;
 }
 
@@ -55,7 +57,7 @@ app-profile {
 }
 
 .page-content {
-    --profile-lock-top: 1.75rem;
+    --profile-lock-top: 2.5rem;
     --sidebar-width: clamp(15.75rem, 18vw, 16.25rem);
     display: flex;
     align-items: flex-start;
@@ -63,31 +65,22 @@ app-profile {
     width: 100%;
 }
 
-.page-content.profile-locked {
-    min-height: calc(100vh - var(--profile-lock-top));
-}
-
-.page-content.profile-locked .detail-exp {
-    position: fixed;
-    top: var(--profile-lock-top);
-    height: calc(100vh - 3.5rem);
-    border-radius: 15px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    z-index: 80;
-}
-
-.page-content.profile-locked .top-nav-wrap {
-    display: none;
-}
-
 .top-nav-wrap {
-    position: relative;
-    z-index: 50;
+    position: sticky;
+    /* nav bar sits just above the line where the sidebar sticks */
+    top: calc(var(--profile-lock-top) - 2.12rem);
+    z-index: 100;
     margin-top: 0;
 }
 
+.content-clip {
+    /* content slides under the line instead of running past the top of the screen */
+    /* clip-path: inset(var(--clip-top, 0px) -100vmax -100vmax -100vmax); */
+    clip-path: inset(var(--clip-top, 0px) 0 0 0 round 15px);
+}
+
 .floating-nav-host {
+    display: none;
     position: fixed;
     right: 1rem;
     top: 25%;
@@ -119,8 +112,15 @@ app-profile {
         margin-top: 0;
     }
 
-    .floating-nav-host {
+    .top-nav-wrap {
         display: none;
+    }
+
+    .floating-nav-host {
+        display: block;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(0, -25%);
     }
 
     app-profile {
@@ -135,18 +135,4 @@ app-profile {
         width: 100%;
     }
 
-    .page-content.profile-locked .detail-exp {
-        position: static;
-        width: auto !important;
-        height: auto;
-        overflow: visible;
-    }
-
-    .page-content.profile-locked .top-nav-wrap {
-        display: block;
-    }
-
-    .page-content.profile-locked {
-        min-height: 0;
-    }
 }

@@ -1,0 +1,25 @@
+<svg width="400" height="200" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a solar-assisted spraying drone">
+<rect width="400" height="200" fill="#eef6f6"/>
+<circle cx="338" cy="44" r="15" fill="#f0b04c"/>
+<path d="M0 176H400" stroke="#077576" stroke-opacity="0.25" stroke-width="1.5"/>
+<path d="M30 188H110M150 188H250M290 188H370" stroke="#077576" stroke-opacity="0.18" stroke-width="1.5" stroke-linecap="round"/>
+<g stroke="#077576" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 62H250L262 82H138Z" fill="#077576" fill-opacity="0.14"/>
+<path d="M175 62L171 82M200 62V82M225 62L229 82M144 72H256"/>
+<rect x="165" y="82" width="70" height="22" rx="6" fill="#ffffff"/>
+<path d="M165 93L98 90M235 93L302 90"/>
+<rect x="90" y="82" width="12" height="8" rx="2" fill="#ffffff"/>
+<rect x="298" y="82" width="12" height="8" rx="2" fill="#ffffff"/>
+<path d="M96 82V76M304 82V76"/>
+<ellipse cx="96" cy="74" rx="34" ry="4" fill="#077576" fill-opacity="0.12"/>
+<ellipse cx="304" cy="74" rx="34" ry="4" fill="#077576" fill-opacity="0.12"/>
+<path d="M175 104V112M229 104V114"/>
+<path d="M152 112H196V128L178 146H170L152 128Z" fill="#ffffff"/>
+<rect x="208" y="114" width="44" height="18" rx="9" fill="#ffffff"/>
+<path d="M229 132V142M215 142H243"/>
+</g>
+<g fill="#077576">
+<circle cx="213" cy="152" r="2.2"/><circle cx="224" cy="159" r="2.2"/><circle cx="236" cy="159" r="2.2"/><circle cx="246" cy="152" r="2.2"/>
+<circle cx="168" cy="154" r="2"/><circle cx="176" cy="161" r="2"/><circle cx="184" cy="154" r="2"/>
+</g>
+</svg>

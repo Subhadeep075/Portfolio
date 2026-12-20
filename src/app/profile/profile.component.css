@@ -4,38 +4,34 @@
     z-index: 100;
     background-color: #fff;
     border-radius: 15px;
-    padding-top: 1rem;
-    transition: top 0.28s ease, padding-top 0.28s ease, transform 0.28s ease, opacity 0.28s ease, left 0.28s ease;
+    padding-top: calc(1rem + 0.5rem * var(--p, 0));
+    transition: top 0.28s ease, transform 0.28s ease, opacity 0.28s ease, left 0.28s ease;
     will-change: top, transform, opacity, left;
     width: min(var(--sidebar-width, 16.25rem), 100%);
 }
 
 .profileImg {
-  border: 2px solid #9797ef;
+  --lift: calc(46px * (1 - var(--p, 0)));
+  border: 2px solid #79b0b1;
   background: white;
   border-radius: 20px;
   width: 100px;
+  height: 100px;
   display: block;
-  margin: 0 auto -46px;
-  transform: translateY(-46px);
-  transition: transform 0.4s ease, margin-bottom 0.4s ease;
+  margin: 0 auto calc(var(--lift) * -1);
+  transform: translateY(calc(var(--lift) * -1));
+  will-change: transform;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
 #sticky-profile.scrolled-down {
   top: var(--profile-lock-top, 1.75rem);
-  padding-top: 1.5rem;
 }
 
 #sticky-profile.fixed-mode {
   position: fixed;
   top: var(--profile-lock-top, 1.75rem);
   z-index: 180;
-}
-
-#sticky-profile.scrolled-down .profileImg {
-  transform: translateY(0);
-  margin-bottom: 0;
 }
 
 #sticky-profile-sec {
@@ -116,6 +112,38 @@
 }
 .icon-calendar:before {
     content: "\e901";
+}
+
+
+.profile-head { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 16px 4px; text-align: center; }
+.profile-title { margin: 0; font-size: 14px; font-weight: 700; color: #118385; letter-spacing: 0.02em; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin: 4px 0 0; padding: 0; }
+.chips li { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #ebeff1; color: #3b4d59; }
+
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 14px 0 16px; padding: 0 16px; }
+.social-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border: 1px solid #cfe3e3; border-radius: 50%;
+  color: #118385; background: #fff; text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+a.social-btn:hover { background: #118385; border-color: #118385; color: #fff; transform: translateY(-2px); }
+.social-btn--inactive { cursor: default; opacity: 0.55; }
+.social-btn:focus-visible, .contact-link:focus-visible, .download-cv-btn:focus-visible { outline: 2px solid #118385; outline-offset: 2px; }
+
+.profile-lower { background: #f4f8f9; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; padding: 10px 14px 6px; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.contact-row { display: flex; align-items: center; gap: 12px; padding: 8px 4px; }
+.contact-icon { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #e3f1f1; color: #118385; }
+.contact-text { min-width: 0; font-size: 13.5px; color: #2f4858; }
+.contact-link { text-decoration: none; }
+.contact-link:hover { color: #118385; text-decoration: underline; }
+
+.download-cv-btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.download-cv-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.22); }
+
+@media (prefers-reduced-motion: reduce) {
+  .download-cv-btn, .social-btn { transition: none; }
 }
 
 @media (max-width: 1024px) {
