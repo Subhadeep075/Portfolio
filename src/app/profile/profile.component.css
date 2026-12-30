@@ -131,7 +131,17 @@ a.social-btn:hover { background: #118385; border-color: #118385; color: #fff; tr
 .social-btn--inactive { cursor: default; opacity: 0.55; }
 .social-btn:focus-visible, .contact-link:focus-visible, .download-cv-btn:focus-visible { outline: 2px solid #118385; outline-offset: 2px; }
 
-.profile-lower { background: #f4f8f9; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; padding: 10px 14px 6px; }
+/* .profile-lower { background: #f4f8f9; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; padding: 10px 14px 6px; } */
+.profile-lower { background: linear-gradient(
+      to bottom,
+      rgba(225, 235, 236, 0) 55%,
+      #e8e8e8 100%),
+    linear-gradient(
+      135deg,
+      rgb(201 245 246 / 42%) 0%,
+      rgb(204 231 232 / 36%) 55%,
+      rgb(245 245 245 / 42%) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) !important ; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; padding: 10px 14px 6px;}
 .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .contact-row { display: flex; align-items: center; gap: 12px; padding: 8px 4px; }
 .contact-icon { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #e3f1f1; color: #118385; }

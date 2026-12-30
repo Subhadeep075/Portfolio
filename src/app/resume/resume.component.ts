@@ -34,19 +34,19 @@ export class ResumeComponent implements OnInit {
     {
       title: 'Ubq Technologies Pvt. Ltd.',
       period: '2022 — 2023',
-      description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis, consequuntur est odio architecto beatae recusandae dicta.',
+      description: 'Joined as a Software Developer Trainee and was confirmed in December 2022. As part of the development team on Medics Easy, I built a subscription platform with four plans (MEAN stack), handling the frontend and backend, invoice generation and Razorpay payment integration. I also worked on the Angular doctor appointment portal, with its four-step offline booking flow, and on features for different Medics user versions such as BO Desktop. In a product support role, I resolved blocker, critical and high-priority issues and delivered enhancements.',
       expanded: false,
     },
     {
-      title: 'Jspider - Training & Development Center',
+      title: 'JSpiders - Training & Development Center',
       period: '2022',
-      description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Doloribus natus excepturi perferendis perspiciatis atque hic?',
+      description: 'Completed training in Java Full Stack Development.',
       expanded: false,
     },
     {
       title: 'The Durgapur Projects Limited',
       period: '2019',
-      description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis tenetur et neque quod in omnis.',
+      description: 'One-month internship in instrumentation and electrical engineering. I visited and studied control rooms and switchyards, and observed how electricity is generated and transmitted.',
       expanded: false,
     },
   ];

@@ -1,27 +1,37 @@
-# Portfolio
+# Portfolio - Subhadeep Pal
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.2.0.
+Personal portfolio website with four pages: Home, Resume, Portfolio and Contact. A fixed profile sidebar stays on the left while the page content changes on the right.
 
-## Development server
+## Built with
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 17 (NgModules) with server-side rendering and prerendering
+- Swiper for the testimonials carousel
+- Plain CSS, no UI framework
 
-## Code scaffolding
+## Getting started
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+You need Node.js 18.13+ or 20.9+.
 
-## Build
+```bash
+npm install
+npm start            # dev server at http://localhost:4200
+npm run build        # production build in dist/portfolio
+npm run serve:ssr:portfolio   # run the built server-side rendered app
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Where to edit the content
 
-## Running unit tests
+| What | Where |
+| --- | --- |
+| Portfolio projects and case studies | `src/app/portfolio/projects.data.ts` |
+| Testimonials (name, review, photo) | `testimonials` in `src/app/home/home.component.ts` |
+| Sidebar details and social links | `src/app/profile/profile.component.ts` |
+| Resume content | `src/app/resume/` |
+| Images and project illustrations | `src/assets/` |
+| Layout, colours and global styles | `src/app/app.component.css` and `src/styles.css` |
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Content rules
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- Only real information: no invented metrics, clients or features.
+- Company projects show public information only. No private source code, credentials or internal details.
+- Testimonials are published with the permission of the person who wrote them.
